@@ -73,7 +73,7 @@
       ],
       "seek_care": [
         "Any spot that is new, changing, growing, bleeding or looks different from your other moles.",
-        "Do not wait for this tool or another one to 'confirm' a concern; see a doctor or dermatologist promptly for any suspicious lesion."
+        "Do not wait for this tool or another one to 'confirm' a concern; see a doctor or dermatologist promptly for any suspicious skin condition."
       ],
       "additional": "Diagnosis requires examination by a clinician and usually a biopsy. Outcomes are generally best when melanoma is found and removed early.",
       "sources": [
@@ -111,17 +111,17 @@
         "A sore that does not heal within a few weeks, or that bleeds or crusts repeatedly.",
         "A pearly, waxy or scar-like growth that is slowly enlarging."
       ],
-      "additional": "BCC is generally highly treatable, particularly when found early. Treatment choice depends on the lesion and is decided by a clinician after diagnosis.",
+      "additional": "BCC is generally highly treatable, particularly when found early. Treatment choice depends on the skin condition and is decided by a clinician after diagnosis.",
       "sources": [
         {"name": "American Academy of Dermatology - Basal cell carcinoma", "url": "https://www.aad.org/public/diseases/skin-cancer/types/common/bcc"},
         {"name": "DermNet - Basal cell carcinoma", "url": "https://dermnetnz.org/topics/basal-cell-carcinoma"}
       ]
     },
     "bkl": {
-      "display_name": "Benign keratosis-like lesion",
+      "display_name": "Benign keratosis-like skin condition",
       "category": "Usually Benign",
       "short_description": "A grouped category of common non-cancerous spots such as seborrheic keratoses and solar lentigines.",
-      "description": "In skin-lesion datasets, 'benign keratosis-like lesions' is a broad label that typically groups several benign conditions, including seborrheic keratoses, solar lentigines ('age spots') and lichen-planus-like keratoses. It is not a single diagnosis.",
+      "description": "In skin-condition datasets, 'benign keratosis-like skin conditions' is a broad label that typically groups several benign conditions, including seborrheic keratoses, solar lentigines ('age spots') and lichen-planus-like keratoses. It is not a single diagnosis.",
       "causes": [
         "Seborrheic keratoses tend to run in families and become more common with age; their exact cause is not fully understood.",
         "Solar lentigines are associated with cumulative sun exposure."
@@ -143,7 +143,7 @@
       "seek_care": [
         "A spot that bleeds, changes quickly, becomes painful, or looks different from similar spots on your body.",
         "A sudden appearance of many new spots.",
-        "Any lesion you cannot tell apart from a mole or skin cancer; some cancers can resemble these lesions."
+        "Any skin condition you cannot tell apart from a mole or skin cancer; some cancers can resemble these skin conditions."
       ],
       "additional": "Because some skin cancers can look similar, clinicians sometimes examine these spots with a dermatoscope. Removal is usually for cosmetic or comfort reasons and is decided with a clinician.",
       "sources": [
@@ -156,7 +156,7 @@
       "display_name": "Actinic keratosis / intraepithelial carcinoma category",
       "category": "Precancerous",
       "short_description": "A grouped category covering sun-damaged precancerous patches and early, surface-level skin cancer (such as Bowen's disease).",
-      "description": "In skin-lesion datasets, 'akiec' groups actinic keratoses (rough, sun-damaged patches that can be precancerous) with intraepithelial carcinomas such as Bowen's disease (squamous cell carcinoma in situ). It is a broad label, not a single diagnosis.",
+      "description": "In skin-condition datasets, 'akiec' groups actinic keratoses (rough, sun-damaged patches that can be precancerous) with intraepithelial carcinomas such as Bowen's disease (squamous cell carcinoma in situ). It is a broad label, not a single diagnosis.",
       "causes": [
         "Chronic UV exposure damaging skin cells over many years.",
         "Other factors can include immune suppression and certain viral infections."
@@ -215,7 +215,7 @@
       ],
       "seek_care": [
         "A growth or sore that persists for more than a few weeks, bleeds or keeps crusting.",
-        "A rapidly growing or painful lump, or swollen glands near a skin lesion."
+        "A rapidly growing or painful lump, or swollen glands near a skin condition."
       ],
       "additional": "Early evaluation matters. Diagnosis is made by a clinician, usually with a biopsy.",
       "sources": [
@@ -242,22 +242,22 @@
       ],
       "prevention": [
         "There is no known way to prevent dermatofibromas.",
-        "Avoid picking or irritating the lesion."
+        "Avoid picking or irritating the skin condition."
       ],
       "seek_care": [
-        "A lesion that grows quickly, changes colour, bleeds, ulcerates or becomes painful.",
+        "A skin condition that grows quickly, changes colour, bleeds, ulcerates or becomes painful.",
         "Any bump you are unsure about, since some skin cancers can look similar."
       ],
-      "additional": "Most dermatofibromas need no treatment. A clinician can confirm the diagnosis and discuss options if the lesion is bothersome.",
+      "additional": "Most dermatofibromas need no treatment. A clinician can confirm the diagnosis and discuss options if the skin condition is bothersome.",
       "sources": [
         {"name": "DermNet - Dermatofibroma", "url": "https://dermnetnz.org/topics/dermatofibroma"}
       ]
     },
     "vasc": {
-      "display_name": "Vascular skin lesion",
+      "display_name": "Vascular skin condition",
       "category": "Usually Benign",
-      "short_description": "A grouped category of lesions made of blood vessels, such as cherry angiomas and angiokeratomas.",
-      "description": "In skin-lesion datasets, 'vasc' groups lesions arising from blood vessels, such as cherry angiomas, angiokeratomas and pyogenic granulomas. It is a broad label, not a single diagnosis; most of these lesions are benign.",
+      "short_description": "A grouped category of skin conditions made of blood vessels, such as cherry angiomas and angiokeratomas.",
+      "description": "In skin-condition datasets, 'vasc' groups skin conditions arising from blood vessels, such as cherry angiomas, angiokeratomas and pyogenic granulomas. It is a broad label, not a single diagnosis; most of these skin conditions are benign.",
       "causes": [
         "Overgrowth or dilation of small blood vessels.",
         "Cherry angiomas become more common with age; pyogenic granulomas often follow minor injury; causes vary by type."
@@ -273,13 +273,13 @@
       ],
       "prevention": [
         "No specific prevention for most types.",
-        "Protect the area from repeated injury if a lesion bleeds easily."
+        "Protect the area from repeated injury if a skin condition bleeds easily."
       ],
       "seek_care": [
-        "A lesion that grows rapidly, bleeds repeatedly, or does not stop bleeding with gentle pressure.",
-        "A red or dark lesion that changes, or that you cannot distinguish from a mole or skin cancer."
+        "A skin condition that grows rapidly, bleeds repeatedly, or does not stop bleeding with gentle pressure.",
+        "A red or dark skin condition that changes, or that you cannot distinguish from a mole or skin cancer."
       ],
-      "additional": "Some melanomas and other skin cancers can look red or dark, so a clinician should assess lesions that are new, changing or unusual.",
+      "additional": "Some melanomas and other skin cancers can look red or dark, so a clinician should assess skin conditions that are new, changing or unusual.",
       "sources": [
         {"name": "DermNet - Cherry angioma", "url": "https://dermnetnz.org/topics/cherry-angioma"},
         {"name": "DermNet - Pyogenic granuloma", "url": "https://dermnetnz.org/topics/pyogenic-granuloma"},
@@ -289,8 +289,8 @@
     "unknown": {
       "display_name": "Unknown or unsupported image category",
       "category": "Not a diagnosis",
-      "short_description": "The model could not place this image into one of the supported lesion categories.",
-      "description": "This is not a medical condition. It means the image may fall outside the lesion types the model was trained on, or may be unsuitable for classification (for example blurry, poorly lit, too distant, or not showing a skin lesion). It does not mean the skin is healthy or that nothing is wrong.",
+      "short_description": "The model could not place this image into one of the supported skin condition categories.",
+      "description": "This is not a medical condition. It means the image may fall outside the skin condition types the model was trained on, or may be unsuitable for classification (for example blurry, poorly lit, too distant, or not showing a skin condition). It does not mean the skin is healthy or that nothing is wrong.",
       "causes": [
         "The image may show a condition that is not among the supported categories.",
         "Image quality, lighting, distance, hair, or glare may make classification unreliable."

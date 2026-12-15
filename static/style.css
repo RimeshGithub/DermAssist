@@ -134,7 +134,7 @@ input[type=range]:disabled { opacity: .45; }
 .alert strong { font-weight: 600; }
 
 /* ---------- results ---------- */
-.results { margin-top: 2.5rem; }
+.results { margin-top: 2.5rem; scroll-margin-top: 1rem; }
 .results-title { font-size: 1.75rem; margin-bottom: 1rem; }
 .results-loading { display: flex; align-items: center; gap: 1rem; padding: 1.5rem; background: var(--panel);
   border: 1px solid var(--line); border-radius: var(--radius); }
@@ -554,3 +554,6 @@ details.score-help p {
   details.score-help { transition: none; }
 }
 
+
+/* Stop the browser from shifting the scroll position when results are inserted above the tool */
+html, body, main { overflow-anchor: none; }

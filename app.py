@@ -45,6 +45,8 @@ async def security_headers(request: Request, call_next):
     response.headers.setdefault("Referrer-Policy", "no-referrer")
     if request.url.path.startswith("/api/"):
         response.headers["Cache-Control"] = "no-store"
+    elif request.url.path in ("/static/app.js", "/static/style.css"):
+        response.headers["Cache-Control"] = "no-cache"   # always revalidate so edits show up immediately
     return response
 
 
@@ -178,9 +180,9 @@ def analyze(req: AnalyzeRequest):
         notices.append({"level": "warn", "text": "The model's top category is 'unknown'. The image may not "
                         "match any supported category or may be unsuitable for classification."})
     if "unknown" not in classes:
-        notices.append({"level": "info", "text": "This model was trained on 8 lesion categories and has no "
+        notices.append({"level": "info", "text": "This model was trained on 8 skin condition categories and has no "
                         "'unknown' output, so it cannot say 'none of these'. It will always pick from the "
-                        "supported categories, even for images that are not skin lesions."})
+                        "supported categories, even for images that are not skin conditions."})
     if top["score"] < config.LOW_SCORE_THRESHOLD:
         notices.append({"level": "warn", "text": "The model's top score is low, so it is not clearly "
                         "favouring any one category. Treat this result with extra caution."})

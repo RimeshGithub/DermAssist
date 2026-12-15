@@ -288,6 +288,27 @@
   // ------------------------------------------------------------------ analyze
   $("btn-analyze").addEventListener("click", analyze);
 
+  function scrollToResults() {
+    // Instant jump (no smooth animation) so later layout changes can't interrupt it.
+    $("results").scrollIntoView({ behavior: "auto", block: "start" });
+  }
+
+  const SCROLL_DELAY_MS = 500;   // pause before scrolling to the results; increase/decrease to taste
+  const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /** Smoothly scroll so the Results heading is at the top of the screen. Resolves once the scroll has finished. */
+  function scrollToResults() {
+    return new Promise((resolve) => {
+      const smooth = !reducedMotion();
+      $("results").scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+      if (!smooth) return resolve();
+      let timer = null;
+      const finish = () => { clearTimeout(timer); window.removeEventListener("scrollend", finish); resolve(); };
+      timer = setTimeout(finish, 1200);                         // fallback for browsers without "scrollend"
+      window.addEventListener("scrollend", finish, { once: true });
+    });
+  }
+
   async function analyze() {
     if (state.analyzing) return;                  // blocks double submissions
     showError($("form-error"), "");
@@ -301,13 +322,18 @@
     $("btn-analyze").querySelector(".btn-loading").hidden = false;
     $("results").hidden = false; $("results-body").hidden = true; showError($("results-error"), "");
     $("results-loading").hidden = false;
-    $("results").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    // After a short pause, smoothly scroll down to the Results section.
+    const scrolled = new Promise((r) => setTimeout(r, SCROLL_DELAY_MS)).then(scrollToResults);
 
     try {
       const res = await api("/api/analyze", { method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...editPayload(), age: age.value === "" ? null : age.value,
                                sex: $("f-sex").value, site: $("f-site").value }) });
       renderResults(await res.json());
+      await scrolled;                                  // let the first smooth scroll finish
+      await new Promise((r) => setTimeout(r, 150));    // let the rendered results settle
+      // The page grew when the results rendered, so scroll again to put the Results heading at the top.
+      if (Math.abs($("results").getBoundingClientRect().top) > 2) await scrollToResults();
     } catch (e) {
       $("results-loading").hidden = true;
       showError($("results-error"), e.message);          // no predictions are shown on failure
