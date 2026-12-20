@@ -3,7 +3,7 @@
 Everything here mirrors the notebook's final cell ("Predict function"):
 
     image  -> RGB -> Resize((img_size, img_size)) -> ToTensor -> Normalize(mean, std)
-    meta   -> [age / age_max] + sex one-hot + site one-hot      (encoders fitted on the TRAIN split)
+    meta   -> [clip((age-age_min)/(age_max-age_min),0,1)] + gender one-hot + area one-hot   (fitted on TRAIN)
     logits -> softmax(logits / temperature)                     (temperature fitted on the VAL split)
 
 img_size, mean, std, class_names, metadata_dim, backbone and temperature are all read from the
@@ -99,7 +99,7 @@ def load_assets() -> Assets:
     class_names = list(ckpt["class_names"])
     with open(config.ENCODERS_PATH, "rb") as fh:
         encoders = pickle.load(fh)  # noqa: S301 - your own artifact from the notebook
-    for key in ("sex_encoder", "site_encoder", "age_median", "age_max"):
+    for key in ("gender_encoder", "area_encoder", "age_median", "age_min", "age_max"):
         if key not in encoders:
             raise ModelLoadError(f"metadata_encoders.pkl is missing '{key}'.")
 
@@ -109,8 +109,7 @@ def load_assets() -> Assets:
         meta_embed_dim=64,
         backbone=ckpt["backbone"],
         pretrained=False,   # weights come from the checkpoint; nothing is downloaded
-        dropout=0.4,        # irrelevant in eval mode; matches the notebook's loader
-    )
+    )                       # dropout settings are irrelevant in eval mode
     try:
         model.load_state_dict(ckpt["model_state_dict"], strict=True)
     except RuntimeError as exc:
@@ -141,8 +140,8 @@ def load_assets() -> Assets:
 def _warn_on_category_mismatch(encoders) -> None:
     """The encoders use handle_unknown='ignore': a category not seen in training silently becomes an
     all-zero block. Log loudly if a value offered in the UI would hit that path."""
-    sex_cats = set(map(str, encoders["sex_encoder"].categories_[0]))
-    site_cats = set(map(str, encoders["site_encoder"].categories_[0]))
+    sex_cats = set(map(str, encoders["gender_encoder"].categories_[0]))
+    site_cats = set(map(str, encoders["area_encoder"].categories_[0]))
     log.info("Encoder sex categories: %s", sorted(sex_cats))
     log.info("Encoder site categories: %s", sorted(site_cats))
     for v in config.SEX_VALUES:
@@ -182,15 +181,17 @@ def status() -> dict:
 def encode_metadata(age: float | None, sex: str | None, site: str | None, enc: dict) -> np.ndarray:
     """Same as `encode_single_metadata` in the notebook. Returns shape (1, metadata_dim), float32.
 
-    Missing age -> training-set median (as in training); missing sex/site -> the 'unknown' category."""
+    Missing age -> training-set median; age is min-max scaled with the train min/max and clipped to [0, 1].
+    Missing sex/site -> the 'unknown' category. (UI 'sex' = notebook 'gender', UI 'site' = 'affected_area'.)"""
     age_val = enc["age_median"] if age is None else age
-    age_scaled = np.array([[age_val / enc["age_max"]]], dtype=np.float32)   # NOT clipped, as in training
+    span = enc["age_max"] - enc["age_min"]
+    age_scaled = np.array([[np.clip((age_val - enc["age_min"]) / span, 0.0, 1.0)]], dtype=np.float32)
     sex_val = "unknown" if sex is None else sex
     site_val = "unknown" if site is None else site
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")  # encoders were fitted on DataFrames; we pass plain lists
-        sex_oh = enc["sex_encoder"].transform([[sex_val]]).astype(np.float32)
-        site_oh = enc["site_encoder"].transform([[site_val]]).astype(np.float32)
+        sex_oh = enc["gender_encoder"].transform([[sex_val]]).astype(np.float32)
+        site_oh = enc["area_encoder"].transform([[site_val]]).astype(np.float32)
     return np.concatenate([age_scaled, sex_oh, site_oh], axis=1)
 
 

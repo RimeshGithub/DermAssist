@@ -23,6 +23,10 @@ def general_sources() -> list[dict]:
     return _load().get("general_sources", [])
 
 
+def known_classes() -> set[str]:
+    return set(_load().get("classes", {}))
+
+
 def get_info(class_code: str) -> dict:
     """Return info for a class code. If a class has no entry, return an explicit 'no information'
     record instead of inventing content."""

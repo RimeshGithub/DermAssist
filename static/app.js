@@ -24,7 +24,7 @@
     cropper: null,
     modelReady: false,
     maxMb: 15,
-    ageMin: 0, ageMax: 120,
+    ageMin: 0, ageMax: 100,
     analyzing: false,
     previewAbort: null,
     previewTimer: null,
@@ -42,6 +42,20 @@
     for (const c of [].concat(children)) if (c != null) node.append(c.nodeType ? c : document.createTextNode(c));
     return node;
   }
+  // Hover explanations for the category badge shown in the results section.
+  const CATEGORY_HELP = {
+    "Usually Benign": "Usually harmless. Spots like this are normally not dangerous and not cancer. Still, keep an eye on it. If it changes in size, shape or colour, bleeds or itches, show it to a doctor.",
+    "Benign": "Harmless. This is not cancer and will not spread to other parts of your body. It may look or feel annoying, and a doctor can remove it if it bothers you.",
+    "Malignant": "Possible skin cancer. This type of spot can grow deeper into the skin and some kinds can spread. It is treatable, especially when found early, so please see a doctor soon.",
+    "Precancerous": "Not cancer yet, but it could become cancer later. These are rough or scaly patches, usually caused by years of sun damage. A doctor can treat them early to stop them turning into cancer.",
+    "Inflammatory (non-infectious)": "Red, itchy or irritated skin caused by your body's own reaction, not by germs. You cannot catch it from someone else or pass it on. It often comes and goes in flare-ups.",
+    "Infestation (contagious)": "Caused by tiny bugs (like mites or lice) living on or in the skin. It can pass to others through close contact or shared bedding and clothes, so it needs treatment.",
+    "Infection (fungal, contagious)": "Caused by a fungus, like athlete's foot or ringworm. It can pass to others through touch or shared towels and floors. Antifungal creams usually clear it.",
+    "Pigment disorder (autoimmune)": "Some skin cells that give colour have stopped working, leaving lighter patches. Your immune system causes this. It is not contagious and not harmful to your general health.",
+    "Not a diagnosis": "The model could not match your photo to a specific skin condition. The skin may look normal, or the photo may be unclear. This is not a medical result.",
+    "No information available": "We do not have a plain-language explanation for this category yet."
+  };
+  const categoryHelp = (c) => CATEGORY_HELP[c] || `Category: ${c}`;
   function showError(node, message) { node.textContent = message; node.hidden = !message; }
   const hasAdjustments = () => ADJ_KEYS.some((k) => state.adj[k] !== 1);
   const hasEdits = () => !!state.crop || hasAdjustments();
@@ -65,17 +79,27 @@
     const hasImg = !!state.imageId;
     done("chip-1", hasImg); active("chip-1", !hasImg);
     done("chip-2", hasImg && hasEdits()); active("chip-2", hasImg && !hasEdits());
-    const ageVal = $("f-age").value.trim();
-    const detailsTouched = ageVal !== "" || $("f-sex").value !== "unknown" || $("f-site").value !== "unknown";
-    done("chip-3", hasImg && detailsTouched); active("chip-3", hasImg && !detailsTouched);
+    const detailsDone = detailsComplete();
+    done("chip-3", hasImg && detailsDone); active("chip-3", hasImg && !detailsDone);
     active("chip-4", hasImg);
+  }
+
+  // ------------------------------------------------------------------ required details
+  const NOT_SELECTED = "Not selected";
+  /** Fill a <select> with a "Not selected" placeholder (empty value, the default) followed by the real options. */
+  function fillSelect(select, values, labels) {
+    select.replaceChildren(el("option", { value: "", text: NOT_SELECTED }),
+      ...values.map((v) => el("option", { value: v, text: labels[v] || v })));
+    select.value = "";
+  }
+  function detailsComplete() {
+    return $("f-age").value.trim() !== "" && $("f-sex").value !== "" && $("f-site").value !== "";
   }
 
   // ------------------------------------------------------------------ startup
   async function init() {
-    for (const v of SITE_ORDER) $("f-site").append(el("option", { value: v, text: SITE_LABELS[v] }));
-    for (const v of ["female", "male", "unknown"]) $("f-sex").append(el("option", { value: v, text: SEX_LABELS[v] }));
-    $("f-sex").value = "unknown"; $("f-site").value = "unknown";
+    fillSelect($("f-site"), SITE_ORDER, SITE_LABELS);
+    fillSelect($("f-sex"), ["female", "male", "unknown"], SEX_LABELS);
 
     try {
       const h = await (await api("/api/health")).json();
@@ -83,10 +107,8 @@
       state.maxMb = h.limits.max_upload_mb; state.ageMin = h.limits.age_min; state.ageMax = h.limits.age_max;
       $("max-mb").textContent = state.maxMb;
       // Rebuild dropdowns from the server's authoritative values (labels fall back to the raw value)
-      $("f-site").replaceChildren(...[...h.options.site].sort((a, b) => SITE_ORDER.indexOf(a) - SITE_ORDER.indexOf(b))
-        .map((v) => el("option", { value: v, text: SITE_LABELS[v] || v })));
-      $("f-sex").replaceChildren(...h.options.sex.map((v) => el("option", { value: v, text: SEX_LABELS[v] || v })));
-      $("f-sex").value = "unknown"; $("f-site").value = "unknown";
+      fillSelect($("f-site"), [...h.options.site].sort((a, b) => SITE_ORDER.indexOf(a) - SITE_ORDER.indexOf(b)), SITE_LABELS);
+      fillSelect($("f-sex"), h.options.sex, SEX_LABELS);
       const st = $("model-status");
       if (h.ready) { st.textContent = `Model ready (${h.classes.length} categories, ${h.device.toUpperCase()})`; st.className = "model-status ok"; }
       else {
@@ -271,19 +293,18 @@
   function validateAge() {
     const input = $("f-age"), help = $("age-help"), raw = input.value.trim();
     const reset = () => { input.classList.remove("invalid"); help.classList.remove("error");
-      help.textContent = `${state.ageMin} to ${state.ageMax}. If left blank, the typical age from the training data is used.`; };
-    if (raw === "") { reset(); return { ok: true, value: "" }; }
+      help.textContent = `${state.ageMin} to ${state.ageMax}`; };
+    if (raw === "") { reset(); return { ok: false, empty: true }; }
     const n = Number(raw);
     if (!Number.isFinite(n) || n < state.ageMin || n > state.ageMax) {
       input.classList.add("invalid"); help.classList.add("error");
-      help.textContent = `Enter an age between ${state.ageMin} and ${state.ageMax}, or leave it blank.`;
+      help.textContent = `Enter an age between ${state.ageMin} and ${state.ageMax}.`;
       return { ok: false };
     }
     reset(); return { ok: true, value: n };
   }
   $("f-age").addEventListener("input", () => { validateAge(); updateChips(); });
-  $("f-sex").addEventListener("change", updateChips);
-  $("f-site").addEventListener("change", updateChips);
+  for (const id of ["f-sex", "f-site"]) $(id).addEventListener("change", () => { $(id).classList.remove("invalid"); updateChips(); });
 
   // ------------------------------------------------------------------ analyze
   $("btn-analyze").addEventListener("click", analyze);
@@ -315,7 +336,14 @@
     if (!state.imageId) return showError($("form-error"), "Please upload a photo first.");
     if (state.cropper) return showError($("form-error"), "Finish cropping first: choose Apply crop or Cancel.");
     const age = validateAge();
-    if (!age.ok) { $("f-age").focus(); return showError($("form-error"), "Please fix the age field before analyzing."); }
+    if (!age.ok) {
+      $("f-age").focus();
+      if (age.empty) { $("f-age").classList.add("invalid"); $("age-help").classList.add("error"); $("age-help").textContent = "Age is required."; }
+      return showError($("form-error"), age.empty ? "Please enter the age before analyzing." : "Please fix the age field before analyzing.");
+    }
+    for (const [id, name] of [["f-sex", "sex"], ["f-site", "affected area"]]) {
+      if ($(id).value === "") { $(id).classList.add("invalid"); $(id).focus(); return showError($("form-error"), `Please select the ${name} before analyzing.`); }
+    }
 
     state.analyzing = true; refreshControls();
     $("btn-analyze").querySelector(".btn-label").hidden = true;
@@ -327,7 +355,7 @@
 
     try {
       const res = await api("/api/analyze", { method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...editPayload(), age: age.value === "" ? null : age.value,
+        body: JSON.stringify({ ...editPayload(), age: age.value,
                                sex: $("f-sex").value, site: $("f-site").value }) });
       renderResults(await res.json());
       await scrolled;                                  // let the first smooth scroll finish
@@ -384,7 +412,7 @@
           el("h3", { class: "pred-name", text: info.display_name }),
           el("div", { class: "pred-sub" }, [
             el("span", { class: "badge code", text: p.class_code }),
-            info.category ? el("span", { class: "badge", text: info.category }) : null,
+            info.category ? el("span", { class: "badge has-tip", title: categoryHelp(info.category), tabindex: "0", text: info.category }) : null,
           ]),
         ]),
       ]),
@@ -486,8 +514,8 @@
     $("model-input").src = r.model_input;
     $("model-input-caption").textContent = `The photo (with your crop and adjustments) resized to ${r.model_input_size}\u00d7${r.model_input_size} pixels, the size the model reads.`;
     const m = r.metadata_used;
-    $("meta-used").textContent = `Details used: age ${m.age_supplied ? m.age : "not given (typical training age used)"}, sex ${SEX_LABELS[m.sex] || m.sex}, area ${SITE_LABELS[m.site] || m.site}.`;
-    $("supported").textContent = "Categories this model can predict: " + r.supported_classes.join(", ") + ".";
+    $("meta-used").textContent = `Details used: age ${m.age}, sex ${SEX_LABELS[m.sex] || m.sex}, area ${SITE_LABELS[m.site] || m.site}.`;
+    $("supported").textContent = "Categories this model can predict: " + r.supported_classes.sort((a, b) => a.localeCompare(b)).join(", ") + ".";
 
     const gs = $("general-sources"); gs.replaceChildren();
     if (r.general_sources?.length) {

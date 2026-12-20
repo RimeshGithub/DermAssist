@@ -46,7 +46,7 @@ def upload(client, data, name="x.png", ctype="image/png"):
 
 def test_health_ready(client):
     h = client.get("/api/health").json()
-    assert h["ready"] is True and len(h["classes"]) == 8
+    assert h["ready"] is True and len(h["classes"]) == 14 and "unknown" in h["classes"]
     assert h["options"]["site"] == ["head_neck", "lower_extremity", "oral_genital", "palms_soles",
                                     "trunk", "unknown", "upper_extremity"]
 
@@ -111,8 +111,8 @@ def test_analyze_top3(client):
     assert all(p["class_code"] in body["supported_classes"] for p in preds)
     assert all(p["info"]["display_name"] for p in preds)
     assert body["model_input"].startswith("data:image/png;base64,")
-    # 8-class model => must warn that it cannot reject unsupported images
-    assert any("no 'unknown' output" in n["text"] for n in body["notices"])
+    # the model HAS an 'unknown' class => the "cannot say none of these" notice must NOT appear
+    assert not any("no 'unknown' output" in n["text"] for n in body["notices"])
 
 
 def test_metadata_changes_output(client):
@@ -124,18 +124,33 @@ def test_metadata_changes_output(client):
 
 
 @pytest.mark.parametrize("payload", [
-    {"age": -3}, {"age": 200}, {"age": "abc"}, {"sex": "robot"}, {"site": "elbow"}])
+    {"age": -3}, {"age": 101}, {"age": 200}, {"age": "abc"}, {"sex": "robot"}, {"site": "elbow"}])
 def test_invalid_metadata_rejected(client, payload):
     iid = upload(client, make_image()).json()["image_id"]
     r = client.post("/api/analyze", json={"image_id": iid, **payload})
     assert r.status_code == 400 and "error" in r.json()
 
 
-def test_blank_metadata_ok(client):
+def test_age_100_accepted(client):
     iid = upload(client, make_image()).json()["image_id"]
-    r = client.post("/api/analyze", json={"image_id": iid, "age": "", "sex": None, "site": None})
-    assert r.status_code == 200
-    assert r.json()["metadata_used"]["age_supplied"] is False
+    r = client.post("/api/analyze", json={"image_id": iid, "age": 100, "sex": "male", "site": "trunk"})
+    assert r.status_code == 200, r.text
+
+
+@pytest.mark.parametrize("payload", [
+    {"age": "", "sex": "female", "site": "trunk"}, {"age": None, "sex": "female", "site": "trunk"},
+    {"age": 40, "sex": "", "site": "trunk"}, {"age": 40, "sex": None, "site": "trunk"},
+    {"age": 40, "sex": "female", "site": ""}, {"age": 40, "sex": "female", "site": None}, {}])
+def test_metadata_is_compulsory(client, payload):
+    iid = upload(client, make_image()).json()["image_id"]
+    r = client.post("/api/analyze", json={"image_id": iid, **payload})
+    assert r.status_code == 400, r.text
+
+
+def test_explicit_unknown_ok(client):
+    iid = upload(client, make_image()).json()["image_id"]
+    r = client.post("/api/analyze", json={"image_id": iid, "age": 40, "sex": "unknown", "site": "unknown"})
+    assert r.status_code == 200, r.text
 
 
 def test_unknown_image_id(client):
@@ -144,7 +159,7 @@ def test_unknown_image_id(client):
 
 
 def test_encoder_matches_notebook_formula():
-    """encode_metadata must equal [age/age_max] + sex one-hot + site one-hot, as in the notebook."""
+    """encode_metadata must equal [clip((age-min)/(max-min))] + gender one-hot + area one-hot, as in the notebook."""
     import pickle
     from src.inference import encode_metadata
     with open(os.environ["ENCODERS_PATH"], "rb") as fh:
@@ -155,6 +170,7 @@ def test_encoder_matches_notebook_formula():
     assert v[0, 1:4].tolist() == [0, 1, 0]                       # female, male, unknown
     assert v[0, 4:].tolist() == [0, 0, 0, 0, 1, 0, 0]            # sorted site categories: trunk is index 4
     assert encode_metadata(None, None, None, enc)[0, 0] == pytest.approx(50.0 / 85.0)   # median imputation
+    assert encode_metadata(200.0, "male", "trunk", enc)[0, 0] == 1.0                    # clipped to [0, 1]
 
 
 def test_static_files(client):
@@ -164,6 +180,22 @@ def test_static_files(client):
 
 
 def test_disease_info_complete():
+    """Every class the model can output (taken from the dummy-artifact list) needs educational text."""
+    from scripts.make_dummy_artifacts import CLASSES
     info = json.load(open(ROOT / "data" / "disease_info.json"))["classes"]
-    for code in ["nv", "mel", "bcc", "bkl", "akiec", "scc", "df", "vasc", "unknown"]:
-        assert code in info and info[code]["display_name"] and info[code]["description"]
+    assert len(CLASSES) == 14
+    for code in CLASSES:
+        assert code in info and info[code]["display_name"] and info[code]["description"], code
+        assert info[code]["seek_care"], code
+        if code != "unknown":
+            assert info[code]["sources"], f"{code} has no sources"
+
+
+def test_overlap_notice_for_similar_conditions(client):
+    """The 'looks alike' notice appears only when a returned class is in config.OVERLAPPING_CLASSES."""
+    from src import config
+    iid = upload(client, make_image()).json()["image_id"]
+    body = client.post("/api/analyze", json={"image_id": iid, "age": 40, "sex": "male", "site": "trunk"}).json()
+    shown = any("can look very similar" in n["text"] for n in body["notices"])
+    expected = any(p["class_code"] in config.OVERLAPPING_CLASSES for p in body["predictions"])
+    assert shown == expected

@@ -103,6 +103,8 @@ input[type=range]:disabled { opacity: .45; }
 .field label { display: flex; gap: .5rem; align-items: baseline; font-weight: 500; margin-bottom: .3rem; font-size: .9375rem; }
 .field input, .field select { width: 100%; min-height: 46px; padding: .55rem .75rem; font: inherit; color: var(--ink);
   background: #fff; border: 1px solid #9db5b0; border-radius: var(--radius-sm); }
+.req { color: var(--red); }
+.field select.invalid,
 .field input.invalid { border-color: var(--red); background: var(--red-tint); }
 .field-help { font-size: .8125rem; color: var(--ink-soft); margin: .3rem 0 0; }
 .field-help.error { color: var(--red); }
@@ -154,6 +156,7 @@ input[type=range]:disabled { opacity: .45; }
 .pred-name { font-size: 1.25rem; }
 .pred-sub { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .35rem; }
 .badge { font-size: .75rem; padding: .15rem .55rem; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); color: var(--ink-soft); }
+.badge.has-tip { cursor: help; text-decoration: underline dotted; text-underline-offset: 3px; }
 .badge.code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ink); }
 .meter { margin: .9rem 0 .5rem; }
 .meter-row { display: flex; justify-content: space-between; font-size: .875rem; margin-bottom: .3rem; color: var(--ink-soft); }

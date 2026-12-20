@@ -30,10 +30,15 @@ CACHE_TTL_SECONDS = int(os.getenv("CACHE_TTL_SECONDS", "1800"))
 CACHE_MAX_ITEMS = int(os.getenv("CACHE_MAX_ITEMS", "24"))
 
 # ---- Metadata validation ------------------------------------------------------
-AGE_MIN, AGE_MAX_INPUT = 0, 120
+AGE_MIN, AGE_MAX_INPUT = 0, 100
 SEX_VALUES = ["female", "male", "unknown"]
 SITE_VALUES = ["head_neck", "lower_extremity", "oral_genital", "palms_soles",
                "trunk", "unknown", "upper_extremity"]
+
+# ---- Classes -------------------------------------------------------------------
+# The class list itself is read from the checkpoint (never hard-coded). This is only used to decide when
+# to show the "these conditions look alike" notice.
+OVERLAPPING_CLASSES = {"eczema", "tinea"}
 
 # ---- Result presentation ------------------------------------------------------
 TOP_K = 3

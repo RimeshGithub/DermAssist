@@ -37,7 +37,7 @@
   <main class="wrap">
     <section class="intro">
       <h2>See which skin condition categories a photo most resembles</h2>
-      <p class="lede">Upload a clear, close-up photo of a skin spot, optionally add a few details, and the model ranks the three categories it matches best.</p>
+      <p class="lede">Upload a clear photo of a skin area or spot, enter the required details, and the model ranks the three categories it matches best.</p>
       <ol class="steps" aria-label="How it works">
         <li id="chip-1" class="chip"><span class="chip-n">1</span>Upload photo</li>
         <li id="chip-2" class="chip"><span class="chip-n">2</span>Crop and adjust</li>
@@ -86,7 +86,7 @@
       <div class="side">
         <div class="card" id="adjust-card">
           <div class="card-head">
-            <h2 class="card-title">2. Adjust the image <span class="optional">optional</span></h2>
+            <h2 class="card-title">2. Adjust the image</h2>
           </div>
           <p class="hint">Only change these if the photo is too dark, bright or blurry.</p>
           <div class="sliders">
@@ -106,21 +106,32 @@
         </div>
 
         <div class="card" id="details-card">
-          <h2 class="card-title">3. Details <span class="optional">optional</span></h2>
-          <p class="hint">This model was trained with age, sex and body area alongside images, so these details can influence the ranking. Leave any field blank or choose &ldquo;Unknown&rdquo; if you are unsure.</p>
+          <h2 class="card-title">3. Details</h2>
+          <p class="hint">This model was trained with age, sex and body area alongside images, so these details can influence the ranking. All three fields are required. Choose &ldquo;Unknown&rdquo; if you are unsure of the sex or area.</p>
           <div class="fields">
             <div class="field">
-              <label for="f-age">Age in years</label>
-              <input id="f-age" type="number" inputmode="decimal" min="0" max="120" step="1" placeholder="e.g. 54" autocomplete="off">
-              <p id="age-help" class="field-help">0 to 120. If left blank, the typical age from the training data is used.</p>
+              <label for="f-age">Age in years <span class="req" aria-hidden="true">*</span></label>
+              <input
+                id="f-age"
+                type="number"
+                inputmode="numeric"
+                min="0"
+                max="100"
+                step="1"
+                placeholder="e.g. 54"
+                autocomplete="off"
+                oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                required
+              >
+              <p id="age-help" class="field-help">0 to 100</p>
             </div>
             <div class="field">
-              <label for="f-sex">Sex</label>
-              <select id="f-sex"></select>
+              <label for="f-sex">Sex <span class="req" aria-hidden="true">*</span></label>
+              <select id="f-sex" required></select>
             </div>
             <div class="field">
-              <label for="f-site">Affected area of the body</label>
-              <select id="f-site"></select>
+              <label for="f-site">Affected area of the body <span class="req" aria-hidden="true">*</span></label>
+              <select id="f-site" required></select>
             </div>
           </div>
           <div id="form-error" class="alert alert-error" role="alert" hidden></div>

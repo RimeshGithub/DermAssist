@@ -32,6 +32,12 @@ store = ImageStore()
 async def lifespan(_: FastAPI):
     torch.set_num_threads(max(1, torch.get_num_threads()))
     inference.init_assets()   # load the model ONCE at startup
+    st = inference.status()
+    if st["ready"]:           # every class the model can output should have an entry in data/disease_info.json
+        known = disease_info.known_classes()
+        missing = [c for c in st["classes"] if c not in known]
+        if missing:
+            log.warning("No disease_info.json entry for model classes: %s", missing)
     yield
 
 
@@ -70,20 +76,25 @@ class AnalyzeRequest(EditRequest):
 
 # --------------------------------------------------------------------------- helpers
 def validate_metadata(age, sex, site) -> tuple[Optional[float], str, str]:
-    """Validate user metadata. Blank age -> None (the model then uses the training median, exactly as
-    missing ages were handled in training). Blank sex/site -> 'unknown'."""
-    clean_age: Optional[float] = None
-    if age is not None and str(age).strip() != "":
-        try:
-            clean_age = float(age)
-        except (TypeError, ValueError):
-            raise ImageError("Age must be a number, for example 54.") from None
-        if clean_age != clean_age or not config.AGE_MIN <= clean_age <= config.AGE_MAX_INPUT:
-            raise ImageError(f"Age must be between {config.AGE_MIN} and {config.AGE_MAX_INPUT}.")
-    sex = (sex or "unknown").strip().lower()
-    site = (site or "unknown").strip().lower()
+    """Validate user metadata. All three fields are compulsory: age, sex and affected area must be
+    supplied. 'unknown' remains a valid, explicit choice for sex and area; an empty value ("Not selected")
+    is rejected."""
+    if age is None or str(age).strip() == "":
+        raise ImageError("Please enter the age.")
+    try:
+        clean_age = float(age)
+    except (TypeError, ValueError):
+        raise ImageError("Age must be a number, for example 54.") from None
+    if clean_age != clean_age or not config.AGE_MIN <= clean_age <= config.AGE_MAX_INPUT:
+        raise ImageError(f"Age must be between {config.AGE_MIN} and {config.AGE_MAX_INPUT}.")
+    sex = (sex or "").strip().lower()
+    site = (site or "").strip().lower()
+    if not sex:
+        raise ImageError("Please select the sex.")
     if sex not in config.SEX_VALUES:
         raise ImageError("Please choose a valid option for sex.")
+    if not site:
+        raise ImageError("Please select the affected area of the body.")
     if site not in config.SITE_VALUES:
         raise ImageError("Please choose a valid option for the affected area.")
     return clean_age, sex, site
@@ -177,12 +188,16 @@ def analyze(req: AnalyzeRequest):
     top = predictions[0]
     notices = []
     if top["class_code"] == "unknown":
-        notices.append({"level": "warn", "text": "The model's top category is 'unknown'. The image may not "
-                        "match any supported category or may be unsuitable for classification."})
+        notices.append({"level": "warn", "text": "The model's top category is 'unknown'. The image may show normal "
+                        "skin, a condition the model was not trained on, or be unsuitable for classification."})
     if "unknown" not in classes:
-        notices.append({"level": "info", "text": "This model was trained on 8 skin condition categories and has no "
-                        "'unknown' output, so it cannot say 'none of these'. It will always pick from the "
+        notices.append({"level": "info", "text": f"This model was trained on {len(classes)} skin condition categories "
+                        "and has no 'unknown' output, so it cannot say 'none of these'. It will always pick from the "
                         "supported categories, even for images that are not skin conditions."})
+    if any(p["class_code"] in config.OVERLAPPING_CLASSES for p in predictions):
+        notices.append({"level": "info", "text": "Eczema and tinea can look very similar, "
+                        "so the score is often split between them. "
+                        "A clinician can tell them apart."})
     if top["score"] < config.LOW_SCORE_THRESHOLD:
         notices.append({"level": "warn", "text": "The model's top score is low, so it is not clearly "
                         "favouring any one category. Treat this result with extra caution."})
