@@ -1,0 +1,53 @@
+@startuml dermassist_flow_simple
+title DermAssist
+
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #555555
+skinparam ActivityBorderColor #4A6FA5
+skinparam ActivityBackgroundColor #EAF1FB
+skinparam ActivityDiamondBackgroundColor #FFF4D6
+skinparam ActivityDiamondBorderColor #C9A227
+
+start
+:Server starts and loads the trained model,
+metadata encoders and disease information file;
+if (Model loaded?) then (yes)
+else (no)
+  :Show "Model unavailable";
+  stop
+endif
+
+:User uploads a skin photo;
+if (Valid image?) then (yes)
+else (no)
+  :Show error message;
+  stop
+endif
+
+:User crops and adjusts the photo (optional);
+:User enters age, sex and body area;
+:User clicks "Analyze";
+
+if (Metadata valid and photo still available?) then (yes)
+else (no)
+  :Show error message;
+  stop
+endif
+
+:Apply the crop and adjustments;
+:Prepare the image for the model
+(resize to 224 x 224 and normalize);
+:Convert age, sex and body area into numbers;
+:Model combines image and metadata
+and scores each of the 14 classes;
+:Convert scores to calibrated probabilities;
+:Select the top 3 classes;
+:Create a Grad-CAM heatmap for each one;
+:Look up disease information for each one;
+:Display 3 result cards:
+name, confidence, heatmap,
+and disease information;
+stop
+
+@enduml
