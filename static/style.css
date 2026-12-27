@@ -560,3 +560,13 @@ details.score-help p {
 
 /* Stop the browser from shifting the scroll position when results are inserted above the tool */
 html, body, main { overflow-anchor: none; }
+
+/* ---------- low-confidence explanation ---------- */
+.confusion { background: #fff8e6; color: var(--ink); border: 1px solid #e3c266; border-left-width: 5px;
+  border-radius: var(--radius); padding: 1rem 1.25rem; margin-bottom: 1rem; }
+.confusion h3 { font-size: 1.1rem; margin: 0 0 .35rem; }
+.confusion p { margin: 0 0 .5rem; }
+.confusion ul { margin: 0 0 .6rem; padding-left: 1.2rem; }
+.confusion li { margin-bottom: .3rem; }
+.confusion .hint { margin: 0; }
+.confusion[hidden] { display: none; }

@@ -18,7 +18,7 @@ from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from src import config, disease_info, inference
+from src import confusion, config, disease_info, inference
 from src.image_utils import (ImageError, ImageStore, apply_edits, load_upload,
                              parse_adjustments, parse_crop, to_jpeg)
 
@@ -205,6 +205,7 @@ def analyze(req: AnalyzeRequest):
     return {
         "predictions": predictions,
         "notices": notices,
+        "confusion": confusion.explain(predictions, edited, sex, site),
         "supported_classes": classes,
         "temperature": result["temperature"],
         "metadata_used": {"age": age, "age_supplied": age is not None, "sex": sex, "site": site},

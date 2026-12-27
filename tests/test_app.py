@@ -199,3 +199,49 @@ def test_overlap_notice_for_similar_conditions(client):
     shown = any("can look very similar" in n["text"] for n in body["notices"])
     expected = any(p["class_code"] in config.OVERLAPPING_CLASSES for p in body["predictions"])
     assert shown == expected
+
+
+def test_confusion_only_below_threshold():
+    from src import config, confusion
+
+    def pred(code, score):
+        return {"class_code": code, "score": score, "info": {"display_name": code}}
+
+    img = Image.new("RGB", (100, 100), (20, 20, 20))
+    t = config.LOW_SCORE_THRESHOLD
+    assert confusion.explain([pred("nv", t), pred("mel", 0.2)], img, "male", "trunk") is None
+    out = confusion.explain([pred("nv", 0.40), pred("mel", 0.35), pred("unknown", 0.1)], img, "unknown", "trunk")
+    text = " ".join(out["reasons"])
+    for expected in ("Near tie", "Look-alikes", "Unknown", "small", "dark", "less information"):
+        assert expected in text, expected
+
+
+def test_analyze_returns_confusion_field(client):
+    from src import config
+    iid = upload(client, make_image()).json()["image_id"]
+    body = client.post("/api/analyze", json={"image_id": iid, "age": 40, "sex": "male", "site": "trunk"}).json()
+    low = body["predictions"][0]["score"] < config.LOW_SCORE_THRESHOLD
+    if not low:
+        assert body["confusion"] is None
+
+
+def test_lookalikes_only_in_top_2():
+    from src import confusion
+
+    def shown(*codes):
+        preds = [{"class_code": c, "score": s, "info": {"display_name": c}} for c, s in zip(codes, (0.4, 0.3, 0.2))]
+        out = confusion.explain(preds, Image.new("RGB", (300, 300)), "male", "trunk")
+        return any(r.startswith("Look-alikes") for r in out["reasons"])
+
+    assert shown("eczema", "tinea", "acne") and shown("tinea", "eczema", "acne")
+    assert not shown("eczema", "acne", "tinea")
+    assert not shown("acne", "eczema", "tinea")
+
+
+def test_no_spread_out_reason_and_no_empty_box():
+    from src import confusion
+
+    preds = [{"class_code": c, "score": s, "info": {"display_name": c}}
+             for c, s in (("acne", 0.45), ("vitiligo", 0.20))]
+    sharp = Image.open(io.BytesIO(make_image()))
+    assert confusion.explain(preds, sharp, "male", "trunk") is None

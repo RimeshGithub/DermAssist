@@ -505,11 +505,22 @@
     ]);
   }
 
+  function renderConfusion(c) {
+    const box = $("confusion");
+    box.replaceChildren();
+    box.hidden = !c;                  // only sent when the top score is below the threshold
+    if (!c) return;
+    box.append(el("h3", { text: c.title }), el("p", { text: c.summary }),
+      el("ul", {}, c.reasons.map((t) => el("li", { text: t }))),
+      el("p", { class: "hint", text: c.note }));
+  }
+
   function renderResults(r) {
     $("results-loading").hidden = true;
     const notices = $("notices"); notices.replaceChildren();
     for (const n of r.notices) notices.append(el("div", { class: "alert alert-" + (n.level === "warn" ? "warn" : "info"), text: n.text }));
 
+    renderConfusion(r.confusion);
     $("prediction-list").replaceChildren(...r.predictions.map(renderPrediction));
     $("model-input").src = r.model_input;
     $("model-input-caption").textContent = `The photo (with your crop and adjustments) resized to ${r.model_input_size}\u00d7${r.model_input_size} pixels, the size the model reads.`;
