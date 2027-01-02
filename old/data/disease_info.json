@@ -1,0 +1,570 @@
+{
+  "general_sources": [
+    {
+      "name": "American Academy of Dermatology - Diseases & conditions",
+      "url": "https://www.aad.org/public/diseases"
+    },
+    {
+      "name": "American Academy of Dermatology - Types of skin cancer",
+      "url": "https://www.aad.org/public/diseases/skin-cancer/types/common"
+    },
+    {
+      "name": "DermNet (DermNet NZ)",
+      "url": "https://dermnetnz.org/"
+    }
+  ],
+  "classes": {
+    "nv": {
+      "display_name": "Melanocytic nevus (mole)",
+      "category": "Usually Benign",
+      "short_description": "A common, harmless spot on the skin, usually brown, tan or pink. Most people call it a mole.",
+      "description": "A mole is a small spot made of skin cells that produce colour (pigment). Most adults have several. Moles can be flat or raised, and are usually round or oval with an even colour. Most never cause any problems.",
+      "causes": [
+        "Moles form when skin cells that make colour (pigment) grow in small clusters. Genes and sun exposure, especially in childhood and the teenage years, play a part.",
+        "New moles often appear in childhood and early adulthood, and some fade as you get older."
+      ],
+      "risk_factors": [
+        "Fair skin, light hair or eyes, and skin that burns easily.",
+        "Having many moles (often more than 50), or large moles that look unusual (uneven shape or colour).",
+        "A family history of melanoma (a serious skin cancer) or unusual-looking moles."
+      ],
+      "characteristics": [
+        "Usually small, round or oval, with a smooth edge and an even colour.",
+        "Looks the same in size, shape and colour over many years.",
+        "Can be flat or slightly raised like a dome, and may have hairs growing from it."
+      ],
+      "prevention": [
+        "Protect your skin from the sun: stay in the shade, wear protective clothing and a hat, and use a 'broad-spectrum' sunscreen with SPF 30 or higher. This protects against both UVA and UVB rays.",
+        "Avoid tanning beds.",
+        "Get to know your skin and check it regularly so you notice any change."
+      ],
+      "seek_care": [
+        "A mole that changes in size, shape or colour, or has an irregular border or several colours.",
+        "A mole that itches, bleeds, becomes crusty or painful.",
+        "A new mole that appears and looks different from your others, especially after adulthood."
+      ],
+      "additional": "Most moles never cause problems. A simple 'ABCDE' guide helps you spot changes worth showing to a doctor: Asymmetry (the two halves don't match), Border (an uneven or ragged edge), Color (more than one colour), Diameter (wider than about 6 mm, roughly a pencil eraser) and Evolving (changing over time). Some melanomas look very similar to moles, so a spot that looks like a mole is not proof that it is harmless.",
+      "sources": [
+        {
+          "name": "DermNet - Melanocytic naevus",
+          "url": "https://dermnetnz.org/topics/melanocytic-naevus"
+        }
+      ]
+    },
+    "mel": {
+      "display_name": "Melanoma",
+      "category": "Malignant",
+      "short_description": "A serious type of skin cancer that can start as a new spot or a change in a mole. It can spread if not found early.",
+      "description": "Melanoma is a skin cancer that starts in the cells that give skin its colour. It may show up as a new spot or as a change in an existing mole. When it is found early, it is often very treatable. It is considered the most serious common skin cancer because it can spread to other parts of the body.",
+      "causes": [
+        "Often linked to damage to skin cells from ultraviolet (UV) rays from the sun or tanning beds.",
+        "It can also happen on skin that rarely sees the sun, and genes play a role in some people."
+      ],
+      "risk_factors": [
+        "A history of sunburns, especially ones that blistered, and use of tanning beds.",
+        "Fair skin, or having many moles or moles that look unusual (uneven shape or colour).",
+        "Melanoma in you or your close family.",
+        "A weakened immune system (the body's defence against illness), for example from some medicines or illnesses."
+      ],
+      "characteristics": [
+        "A new or changing spot. It is often uneven in shape (one half doesn't match the other), has a ragged edge, or has several colours.",
+        "Often wider than about 6 mm (the size of a pencil eraser), but it can be smaller.",
+        "May itch, bleed or crust over. Some have little or no dark colour and look pink or red.",
+        "Can appear anywhere, including the soles of the feet, palms, under nails, and in the moist lining of the mouth and other body openings."
+      ],
+      "prevention": [
+        "Limit sun exposure: stay in the shade, wear protective clothing and a wide-brimmed hat, and use a 'broad-spectrum' sunscreen with SPF 30 or higher. This protects against both UVA and UVB rays.",
+        "Do not use tanning beds.",
+        "Check your skin regularly, and ask a doctor to look at any mole you are unsure about."
+      ],
+      "seek_care": [
+        "Any spot that is new, changing, growing, bleeding or looks different from your other moles.",
+        "Do not wait for this tool or another one to 'confirm' a concern; see a doctor or dermatologist promptly for any suspicious skin condition."
+      ],
+      "additional": "A doctor has to examine the spot to diagnose it, and usually takes a small sample of the skin to look at under a microscope (this is called a biopsy). Results are generally best when melanoma is found and removed early.",
+      "sources": [
+        {
+          "name": "American Academy of Dermatology - Melanoma",
+          "url": "https://www.aad.org/public/diseases/skin-cancer/types/common/melanoma"
+        },
+        {
+          "name": "DermNet - Melanoma",
+          "url": "https://dermnetnz.org/topics/melanoma"
+        }
+      ]
+    },
+    "bcc": {
+      "display_name": "Basal cell carcinoma",
+      "category": "Malignant",
+      "short_description": "The most common type of skin cancer. It grows slowly and rarely spreads, but it still needs treatment.",
+      "description": "Basal cell carcinoma is a skin cancer that begins in the lower part of the top layer of skin. It is the most common skin cancer. It usually grows slowly and rarely spreads to other parts of the body, but if it is left untreated it can damage the skin and tissue around it.",
+      "causes": [
+        "Strongly linked to sun exposure over many years, including on-and-off exposure such as occasional sunburns.",
+        "Some inherited conditions and past radiation treatment can also contribute."
+      ],
+      "risk_factors": [
+        "Fair skin and a history of sunburns or a lot of time in the sun.",
+        "Using tanning beds.",
+        "Older age, and having had a skin cancer before.",
+        "A weakened immune system (the body's defence against illness)."
+      ],
+      "characteristics": [
+        "A shiny, pearly-looking bump (like a small pearl or wax), sometimes with tiny visible blood vessels.",
+        "A pink or red patch, or a sore that bleeds, scabs over and doesn't heal or keeps coming back.",
+        "Most often on skin that gets a lot of sun, such as the face, ears, neck and scalp."
+      ],
+      "prevention": [
+        "Protect your skin from the sun every day: shade, clothing, hats and a 'broad-spectrum' sunscreen with SPF 30 or higher. This protects against both UVA and UVB rays.",
+        "Avoid tanning beds.",
+        "Check your skin regularly, and have a doctor check it if you are at higher risk."
+      ],
+      "seek_care": [
+        "A sore that does not heal within a few weeks, or that bleeds or crusts repeatedly.",
+        "A pearly, waxy or scar-like growth that is slowly enlarging."
+      ],
+      "additional": "BCC is usually very treatable, especially when found early. The best treatment depends on the spot and is decided by a doctor after diagnosis.",
+      "sources": [
+        {
+          "name": "American Academy of Dermatology - Basal cell carcinoma",
+          "url": "https://www.aad.org/public/diseases/skin-cancer/types/common/bcc"
+        },
+        {
+          "name": "DermNet - Basal cell carcinoma",
+          "url": "https://dermnetnz.org/topics/basal-cell-carcinoma"
+        }
+      ]
+    },
+    "bkl": {
+      "display_name": "Benign keratosis-like skin condition",
+      "category": "Usually Benign",
+      "short_description": "A group of common, non-cancerous skin spots, such as 'age spots' and brown, wart-like growths that appear with age.",
+      "description": "This is a broad group of harmless skin growths. It includes seborrheic keratoses (brown or black growths that look 'stuck on' the skin), sun-related 'age spots', and similar spots. It is not one single condition. Because some skin cancers can look similar, a doctor should check anything you are unsure about.",
+      "causes": [
+        "Seborrheic keratoses (brown, 'stuck-on' looking growths) often run in families and become more common with age. The exact cause isn't fully understood.",
+        "'Age spots' (flat brown patches, medically called solar lentigines) are linked to sun exposure over many years."
+      ],
+      "risk_factors": [
+        "Getting older.",
+        "Having family members with these growths.",
+        "A lot of sun exposure (for age spots)."
+      ],
+      "characteristics": [
+        "Often tan, brown or black, with a waxy, 'stuck-on' or slightly rough surface.",
+        "Can be flat or raised, and there may be one or many.",
+        "Usually painless, but may itch or get irritated when rubbed."
+      ],
+      "prevention": [
+        "Protecting your skin from the sun (shade, clothing and a 'broad-spectrum' sunscreen with SPF 30 or higher) can reduce new sun-related spots and lowers your risk of skin cancer. 'Broad-spectrum' means it protects against both UVA and UVB rays.",
+        "There is no proven way to prevent seborrheic keratoses."
+      ],
+      "seek_care": [
+        "A spot that bleeds, changes quickly, becomes painful, or looks different from similar spots on your body.",
+        "A sudden appearance of many new spots.",
+        "Any skin condition you cannot tell apart from a mole or skin cancer; some cancers can resemble these skin conditions."
+      ],
+      "additional": "Because some skin cancers can look similar, doctors sometimes look at these spots with a dermatoscope (a small magnifying device with a light). Removal is usually for cosmetic reasons or comfort, and is decided together with a doctor.",
+      "sources": [
+        {
+          "name": "American Academy of Dermatology - Seborrheic keratoses",
+          "url": "https://www.aad.org/public/diseases/a-z/seborrheic-keratoses-overview"
+        },
+        {
+          "name": "DermNet - Seborrhoeic keratosis",
+          "url": "https://dermnetnz.org/topics/seborrhoeic-keratosis"
+        },
+        {
+          "name": "DermNet - Solar lentigo",
+          "url": "https://dermnetnz.org/topics/solar-lentigo"
+        }
+      ]
+    },
+    "akiec": {
+      "display_name": "Actinic keratosis / intraepithelial carcinoma category",
+      "category": "Precancerous",
+      "short_description": "A group of rough, scaly patches caused by sun damage. Some can turn into skin cancer, and some are very early skin cancers.",
+      "description": "This is a broad group that includes rough, scaly patches caused by years of sun damage (actinic keratoses) and very early skin cancers that are still only in the top layer of skin (such as Bowen's disease). It is not one single condition. These patches can sometimes develop into skin cancer, so a doctor should look at them.",
+      "causes": [
+        "Years of sun (UV) damage to skin cells.",
+        "A weakened immune system and some viral infections can also play a part."
+      ],
+      "risk_factors": [
+        "Fair skin, older age and a lot of sun exposure over your lifetime.",
+        "Working outdoors or using tanning beds.",
+        "A weakened immune system (the body's defence against illness).",
+        "Having had rough, scaly sun-damaged patches or skin cancers before."
+      ],
+      "characteristics": [
+        "Rough, scaly or sandpaper-like patches, often pink, red or brown.",
+        "Usually on skin that gets a lot of sun, such as the face, ears, scalp, hands and forearms.",
+        "Bowen's disease (a very early skin cancer that is still only in the top layer of skin) often looks like a red, scaly patch with a clear edge that doesn't go away."
+      ],
+      "prevention": [
+        "Protect your skin from the sun every day: shade, clothing, hats and a 'broad-spectrum' sunscreen with SPF 30 or higher. This protects against both UVA and UVB rays.",
+        "Avoid tanning beds.",
+        "Check your skin regularly, especially if you have had these patches before."
+      ],
+      "seek_care": [
+        "Any rough or scaly patch that persists, grows, thickens, bleeds or becomes tender.",
+        "A patch that has become a firm lump or an open sore."
+      ],
+      "additional": "Some of these rough patches can turn into a type of skin cancer called squamous cell carcinoma, so doctors usually want to examine them. Treatment decisions are made by a doctor.",
+      "sources": [
+        {
+          "name": "American Academy of Dermatology - Actinic keratosis",
+          "url": "https://www.aad.org/public/diseases/skin-cancer/actinic-keratosis-overview"
+        },
+        {
+          "name": "DermNet - Actinic keratosis",
+          "url": "https://dermnetnz.org/topics/actinic-keratosis"
+        },
+        {
+          "name": "DermNet - Bowen disease",
+          "url": "https://dermnetnz.org/topics/intraepidermal-squamous-cell-carcinoma"
+        }
+      ]
+    },
+    "scc": {
+      "display_name": "Squamous cell carcinoma",
+      "category": "Malignant",
+      "short_description": "A common skin cancer that can grow deeper and, less often, spread if it is not treated.",
+      "description": "Squamous cell carcinoma is a skin cancer that starts in the flat cells of the outer layers of skin. It is the second most common skin cancer. Most are found early and can be treated, but some can grow deeper or spread to other parts of the body, especially if they are left untreated.",
+      "causes": [
+        "Linked to sun (UV) exposure built up over many years.",
+        "Can also develop in long-lasting wounds, scars, skin that has had radiation treatment, or alongside some viral infections."
+      ],
+      "risk_factors": [
+        "Fair skin, sun-damaged skin, and rough, scaly sun-damaged patches (called actinic keratoses).",
+        "A weakened immune system (the body's defence against illness), including after an organ transplant.",
+        "Older age, tanning-bed use, and having had a skin cancer before.",
+        "Tobacco use (for cancers on the lip and in the mouth)."
+      ],
+      "characteristics": [
+        "A firm red lump, a scaly crusted patch, or a sore that doesn't heal.",
+        "May be tender or bleed, and can look like a wart.",
+        "Common on skin that gets a lot of sun, such as the face, ears, lips, scalp and hands."
+      ],
+      "prevention": [
+        "Protect your skin from the sun: shade, clothing, hats and a 'broad-spectrum' sunscreen with SPF 30 or higher. This protects against both UVA and UVB rays.",
+        "Avoid tanning beds.",
+        "Skin checks, with exams by a doctor if you are at higher risk or have a weakened immune system."
+      ],
+      "seek_care": [
+        "A growth or sore that persists for more than a few weeks, bleeds or keeps crusting.",
+        "A rapidly growing or painful lump, or swollen glands near a skin condition."
+      ],
+      "additional": "Getting it checked early matters. A doctor diagnoses it, usually by taking a small sample of the skin to look at under a microscope (a biopsy).",
+      "sources": [
+        {
+          "name": "American Academy of Dermatology - Squamous cell carcinoma",
+          "url": "https://www.aad.org/public/diseases/skin-cancer/types/common/scc"
+        },
+        {
+          "name": "DermNet - Squamous cell carcinoma",
+          "url": "https://dermnetnz.org/topics/cutaneous-squamous-cell-carcinoma"
+        }
+      ]
+    },
+    "df": {
+      "display_name": "Dermatofibroma",
+      "category": "Benign",
+      "short_description": "A common, harmless, firm bump in the skin, often on the legs.",
+      "description": "A dermatofibroma is a small, firm lump in the skin made of scar-like tissue. It is usually brownish or pinkish and is often found on the lower legs. It is typically harmless.",
+      "causes": [
+        "The exact cause is unknown.",
+        "Some may follow a minor skin injury, such as an insect bite or a small splinter, but this isn't proven for every case."
+      ],
+      "risk_factors": [
+        "More common in adults and in women.",
+        "Often appear on the legs."
+      ],
+      "characteristics": [
+        "A small, firm bump, often reddish-brown, that dips inward like a dimple when you gently pinch it from the sides.",
+        "Usually stays the same and doesn't hurt, though it may itch or be tender."
+      ],
+      "prevention": [
+        "There is no known way to prevent dermatofibromas.",
+        "Avoid picking at or irritating the bump."
+      ],
+      "seek_care": [
+        "A skin condition that grows quickly, changes colour, bleeds, ulcerates or becomes painful.",
+        "Any bump you are unsure about, since some skin cancers can look similar."
+      ],
+      "additional": "Most dermatofibromas need no treatment. A doctor can confirm what it is and talk through options if it bothers you.",
+      "sources": [
+        {
+          "name": "DermNet - Dermatofibroma",
+          "url": "https://dermnetnz.org/topics/dermatofibroma"
+        }
+      ]
+    },
+    "vasc": {
+      "display_name": "Vascular skin condition",
+      "category": "Usually Benign",
+      "short_description": "A group of mostly harmless red, purple or bluish spots or bumps made of tiny blood vessels, such as cherry angiomas.",
+      "description": "This is a broad group of skin spots and bumps made up of tiny blood vessels, such as cherry angiomas (small, bright red dots). It is not one single condition, and most of these spots are harmless.",
+      "causes": [
+        "Small blood vessels growing too much or becoming wider.",
+        "Cherry angiomas become more common with age. Pyogenic granulomas (fast-growing red bumps that bleed easily) often follow a minor injury. Causes vary by type."
+      ],
+      "risk_factors": [
+        "Getting older (for cherry angiomas).",
+        "A minor skin injury (for pyogenic granulomas).",
+        "Hormone changes, such as during pregnancy, can be linked to some types."
+      ],
+      "characteristics": [
+        "Bright red, purple or bluish spots or bumps.",
+        "Often small with a clear edge; some bleed easily when scratched or knocked."
+      ],
+      "prevention": [
+        "No specific prevention for most types.",
+        "Protect the area from repeated injury if it bleeds easily."
+      ],
+      "seek_care": [
+        "A skin condition that grows rapidly, bleeds repeatedly, or does not stop bleeding with gentle pressure.",
+        "A red or dark skin condition that changes, or that you cannot distinguish from a mole or skin cancer."
+      ],
+      "additional": "Some melanomas and other skin cancers can look red or dark, so a doctor should check any spot that is new, changing or unusual.",
+      "sources": [
+        {
+          "name": "DermNet - Cherry angioma",
+          "url": "https://dermnetnz.org/topics/cherry-angioma"
+        },
+        {
+          "name": "DermNet - Pyogenic granuloma",
+          "url": "https://dermnetnz.org/topics/pyogenic-granuloma"
+        },
+        {
+          "name": "DermNet - Angiokeratoma",
+          "url": "https://dermnetnz.org/topics/angiokeratoma"
+        }
+      ]
+    },
+    "eczema": {
+      "display_name": "Eczema (dermatitis)",
+      "category": "Inflammatory (non-infectious)",
+      "short_description": "A group of conditions that make the skin itchy, red or darker, dry and inflamed. It is not contagious.",
+      "description": "Eczema (also called dermatitis) means itchy, inflamed skin. There are several types. Atopic dermatitis is the most common and often starts in childhood. Contact dermatitis is a reaction to something that touches the skin, such as a soap, metal or plant. Eczema is not contagious, but scratching can break the skin and let an infection in.",
+      "causes": [
+        "A weak skin barrier (skin that loses moisture easily and lets irritants in) and an over-active immune system, often running in families (atopic dermatitis).",
+        "Things that irritate the skin, such as detergents, solvents and frequent hand washing, or that cause an allergic reaction, such as nickel (a metal in jewellery), fragrances, latex, hair dye or some plants (contact dermatitis).",
+        "Flare-ups are often linked to dry skin, stress, sweat, weather changes or infection."
+      ],
+      "risk_factors": [
+        "You or your family having eczema, asthma or hay fever.",
+        "Dry skin, frequent hand washing and contact with irritants.",
+        "Jobs with a lot of wet work or chemicals (cleaning, hairdressing, healthcare, construction)."
+      ],
+      "characteristics": [
+        "Dry, scaly or cracked patches that are red (or darker on brown and black skin) and itchy.",
+        "Sometimes small blisters, oozing or crusting, especially if infected.",
+        "Atopic dermatitis often affects the bends of the elbows and knees, the face and the hands. Contact dermatitis often appears where the skin touched the trigger, for example under a watch or ring.",
+        "Can appear on the hands, arms, legs, face, ears or trunk (chest, back and belly)."
+      ],
+      "prevention": [
+        "Moisturise daily and use gentle, fragrance-free products.",
+        "Avoid known triggers and very hot showers; wear protective gloves for wet work and chemicals.",
+        "Treat flare-ups early, as advised by a doctor."
+      ],
+      "seek_care": [
+        "Itching that disturbs sleep or daily life.",
+        "Oozing, crusting, pain, fever or fast-spreading redness (possible infection).",
+        "A rash that does not clear within a couple of weeks after avoiding a suspected trigger.",
+        "Eczema that does not respond to moisturisers and over-the-counter care."
+      ],
+      "additional": "This can look similar to tinea (ringworm) and scabies. A doctor needs to examine the skin, and may take a skin scraping (a light scrape of the skin to look at under a microscope) or do a patch test (small patches of possible triggers are taped to your back to see which ones cause a reaction) to find what is behind an allergic reaction.",
+      "sources": [
+        {
+          "name": "American Academy of Dermatology - Eczema",
+          "url": "https://www.aad.org/public/diseases/eczema"
+        },
+        {
+          "name": "American Academy of Dermatology - Atopic dermatitis",
+          "url": "https://www.aad.org/public/diseases/eczema/types/atopic-dermatitis"
+        },
+        {
+          "name": "American Academy of Dermatology - Contact dermatitis",
+          "url": "https://www.aad.org/public/diseases/eczema/types/contact-dermatitis"
+        },
+        {
+          "name": "DermNet - Dermatitis (eczema)",
+          "url": "https://dermnetnz.org/topics/dermatitis"
+        }
+      ]
+    },
+    "acne": {
+      "display_name": "Acne",
+      "category": "Inflammatory (non-infectious)",
+      "short_description": "A common skin condition where blocked pores cause pimples, blackheads and sometimes deeper, painful lumps.",
+      "description": "Acne happens when the tiny openings in the skin that hold hair (pores) get blocked with oil and dead skin cells, sometimes with swelling and bacteria. It usually shows up on the face, chest and back. It is most common in teenagers but can happen at any age.",
+      "causes": [
+        "The skin making extra oil, pores getting blocked, bacteria on the skin, and swelling and redness (inflammation).",
+        "Hormone changes, some medicines, and in some people certain skin or hair products."
+      ],
+      "risk_factors": [
+        "Puberty and other hormone changes, including before periods or with PCOS (polycystic ovary syndrome, a hormone condition that affects the ovaries).",
+        "Family history of acne.",
+        "Oily make-up or hair products, and rubbing from helmets or straps."
+      ],
+      "characteristics": [
+        "Blackheads, whiteheads and red pimples.",
+        "In more severe acne: painful deep lumps or cysts (fluid-filled lumps) that can leave scars.",
+        "Dark marks or scars may remain after spots heal."
+      ],
+      "prevention": [
+        "Wash gently twice a day; avoid scrubbing and picking spots.",
+        "Choose products labelled 'non-comedogenic', which means they are made not to block pores.",
+        "Start treatment early to reduce the chance of scarring."
+      ],
+      "seek_care": [
+        "Painful, deep or scarring acne.",
+        "Acne that does not improve after 6 to 8 weeks of over-the-counter treatment.",
+        "Acne that is affecting your mood or confidence."
+      ],
+      "additional": "Effective prescription treatments are available. Don't squeeze or pick spots, as this raises the risk of scarring.",
+      "sources": [
+        {
+          "name": "American Academy of Dermatology - Acne",
+          "url": "https://www.aad.org/public/diseases/acne"
+        },
+        {
+          "name": "DermNet - Acne vulgaris",
+          "url": "https://dermnetnz.org/topics/acne-vulgaris"
+        }
+      ]
+    },
+    "scabies": {
+      "display_name": "Scabies",
+      "category": "Infestation (contagious)",
+      "short_description": "An extremely itchy skin condition caused by tiny mites that burrow into the skin. It spreads through close contact.",
+      "description": "Scabies is caused by tiny mites that burrow into the top layer of skin. It spreads through long, close skin-to-skin contact and, less often, through shared bedding or clothes. The itching is usually worse at night and starts a few weeks after the mites first arrive.",
+      "causes": [
+        "Tiny scabies mites living in the skin, passed on through close personal contact."
+      ],
+      "risk_factors": [
+        "Crowded places such as care homes, schools and shared households.",
+        "Close contact with someone who has scabies.",
+        "A weakened immune system (the body's defence against illness), which can lead to a severe form called crusted scabies."
+      ],
+      "characteristics": [
+        "Intense itching, worse at night.",
+        "Small red bumps, thin wavy lines (the tunnels the mites dig) or blisters, often between the fingers and on the wrists, waist, genitals and under the breasts.",
+        "Scratching can cause sores and bacterial infection."
+      ],
+      "prevention": [
+        "Household members and close contacts are usually treated at the same time.",
+        "Wash bedding, towels and clothing in hot water and dry them on high heat, as advised.",
+        "Avoid close skin contact with someone who has untreated scabies."
+      ],
+      "seek_care": [
+        "Persistent night-time itching, especially if others at home are itchy too.",
+        "Sores that are painful, weeping or crusted.",
+        "Itching that continues after treatment."
+      ],
+      "additional": "Scabies needs treatment that a doctor prescribes or a pharmacist recommends. Itching can last a few weeks after the mites are gone. It can look like eczema, so it's important to have a doctor check it.",
+      "sources": [
+        {
+          "name": "American Academy of Dermatology - Scabies",
+          "url": "https://www.aad.org/public/diseases/a-z/scabies-overview"
+        },
+        {
+          "name": "DermNet - Scabies",
+          "url": "https://dermnetnz.org/topics/scabies"
+        }
+      ]
+    },
+    "tinea": {
+      "display_name": "Tinea (ringworm / fungal skin infection)",
+      "category": "Infection (fungal, contagious)",
+      "short_description": "A fungal skin infection, often called ringworm, that usually causes a red, scaly, ring-shaped rash. It is contagious.",
+      "description": "Tinea, often called ringworm, is a skin infection caused by a fungus (it has nothing to do with worms). It can affect the body, groin (jock itch), feet (athlete's foot), scalp, face, hands or nails, and its name changes depending on the area. It spreads through skin contact, shared towels or clothing, pets and soil. A related condition called tinea versicolor is caused by yeast.",
+      "causes": [
+        "A type of fungus (called a dermatophyte) that lives on keratin, the protein that makes up skin, hair and nails.",
+        "Spreads through skin contact, shared towels or clothing, damp shared areas like changing rooms, and animals."
+      ],
+      "risk_factors": [
+        "Warm, humid weather, heavy sweating and tight clothing.",
+        "Sharing towels, combs or sports gear; contact with infected pets.",
+        "A weakened immune system (the body's defence against illness), or using steroid creams on the rash for a long time."
+      ],
+      "characteristics": [
+        "Red, scaly, itchy patches, often with a raised edge and a clearer centre, forming a ring.",
+        "Rashes in the groin or inner thighs (jock itch), scaly feet (athlete's foot), or patches of hair loss on the scalp.",
+        "Steroid creams can change how the rash looks and hide it, making it harder to recognise."
+      ],
+      "prevention": [
+        "Keep skin clean and dry, especially skin folds and feet.",
+        "Do not share towels, clothing or combs; wash them regularly.",
+        "Check pets for patchy hair loss and treat them if they are infected."
+      ],
+      "seek_care": [
+        "A rash that is spreading, not improving after about 2 weeks of antifungal cream, or that returns.",
+        "Scalp, nail or widespread infection, which usually needs oral medicine.",
+        "A rash that was treated with steroid cream and got worse or changed appearance."
+      ],
+      "additional": "Antifungal treatment works well, but the right one depends on the part of the body. Tinea is often mistaken for eczema, so avoid putting steroid creams on a rash you can't explain without medical advice.",
+      "sources": [
+        {
+          "name": "American Academy of Dermatology - Ringworm",
+          "url": "https://www.aad.org/public/diseases/a-z/ringworm-overview"
+        }
+      ]
+    },
+    "vitiligo": {
+      "display_name": "Vitiligo",
+      "category": "Pigment disorder (autoimmune)",
+      "short_description": "A condition where patches of skin lose their colour and turn pale or white. It is not contagious or harmful to health.",
+      "description": "Vitiligo causes smooth, pale or white patches of skin. It happens when the cells that give skin its colour stop working or are lost. It is thought to be caused by the body's immune system attacking these cells. It is not contagious and does not harm physical health, but it can affect how people feel about their appearance.",
+      "causes": [
+        "Thought to be caused by the body's immune system mistakenly attacking the cells that give skin its colour (this is called an 'autoimmune' condition), with genes and environmental factors also playing a part."
+      ],
+      "risk_factors": [
+        "Family history of vitiligo.",
+        "Other autoimmune conditions (where the immune system attacks the body's own cells), such as thyroid disease.",
+        "Skin injury or sunburn can trigger new patches in some people."
+      ],
+      "characteristics": [
+        "Clearly outlined white or very pale patches, often on both sides of the body.",
+        "Common on the face, hands, wrists, knees and around body openings such as the mouth and eyes.",
+        "Hair growing in a patch may also turn white."
+      ],
+      "prevention": [
+        "Protect the pale patches from sunburn with sunscreen and clothing, as they burn more easily without their natural colour.",
+        "Avoid repeated skin injury where possible."
+      ],
+      "seek_care": [
+        "New or spreading pale patches, to confirm the cause.",
+        "Patches on the eyelids or near the eyes.",
+        "If it affects your wellbeing, ask about treatments and support."
+      ],
+      "additional": "Other conditions can also cause pale patches (such as a fungal infection, or colour loss left behind after skin has been inflamed or injured), so a doctor should confirm the diagnosis. Treatments can bring back colour in some people.",
+      "sources": [
+        {
+          "name": "American Academy of Dermatology - Vitiligo",
+          "url": "https://www.aad.org/public/diseases/a-z/vitiligo-overview"
+        },
+        {
+          "name": "DermNet - Vitiligo",
+          "url": "https://dermnetnz.org/topics/vitiligo"
+        }
+      ]
+    },
+    "unknown": {
+      "display_name": "Unknown or unsupported image category",
+      "category": "Not a diagnosis",
+      "short_description": "The tool could not match this image to any of the skin conditions it knows about.",
+      "description": "This is not a medical condition, and it does not mean your skin is healthy. The tool gives this answer when the image looks like normal skin, shows a condition it does not know, or is hard to assess (for example blurry, too dark, too far away, or not showing skin).",
+      "causes": [
+        "The image may show a condition that isn't one of the ones the tool knows about.",
+        "Image quality, lighting, distance, hair or glare can make it hard to assess."
+      ],
+      "risk_factors": [],
+      "characteristics": [],
+      "prevention": [],
+      "seek_care": [
+        "If you have a skin concern, have it examined by a doctor or dermatologist regardless of this result."
+      ],
+      "additional": "You can try a sharper, well-lit, close-up photo of the area. Even then, the tool can't be relied on to recognise every condition.",
+      "sources": []
+    }
+  }
+}
